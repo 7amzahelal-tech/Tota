@@ -1,0 +1,262 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Happy 1/1 💜</title>
+<meta name="claude:search" content="Interactive Arabic and English love letter built around the idea of 'one of one'. A giant 1/1 cover opens into a typographic letter, a shuffleable stack of polaroids with a handwritten note, a spinning vinyl music player and a star map route ending in a heart. Dark mauve, orchid and blush palette, mobile first.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="في حاجة مستنياكي جوه ♥">
+<meta name="theme-color" content="#150d22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c9a0f5' d='M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.700-8 11-8 11z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;800;900&family=Fraunces:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* Concept: "one of one", a numbered edition. Giant 1/1 numerals, editorial letter, polaroid stack, vinyl, star map.
+   Mauve-black ground, orchid accent, blush only for the heart. Single dark look by choice. */
+:root{--ground:#150d22;--surface:#22143a;--line:#ffffff1f;--text:#f4ecfa;--mute:#b9a6cf;--orchid:#c9a0f5;--blush:#f7b9d2;--paper:#f5eefc;--ink:#2a1647;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--ground);color:var(--text);font-family:Amiri,serif;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+button:focus-visible,#bar:focus-visible,.stack:focus-visible{outline:2px solid var(--orchid);outline-offset:3px}
+.lat,.en{direction:ltr;font-family:Fraunces,serif;font-style:italic;font-weight:300}
+#app::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- الغلاف ---------- */
+#cover{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:26px;text-align:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+ background:radial-gradient(ellipse 85% 55% at 50% 40%,#4b2a7c 0%,#2a1650 48%,var(--ground) 100%);transition:opacity 1s}
+#cover.gone{opacity:0;pointer-events:none}
+.stage{display:grid;justify-items:center;gap:6px;animation:float 5s ease-in-out infinite}
+.eyebrow{font:400 12px Fraunces;letter-spacing:.38em;color:var(--mute);direction:ltr;text-transform:uppercase}
+.num{direction:ltr;font:italic 300 clamp(112px,38vw,190px)/.95 Fraunces,serif;letter-spacing:-.02em;padding:0 .08em;
+ background:linear-gradient(180deg,#f8eaff 0%,var(--orchid) 52%,#8b5cc9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 36px #9a6be066);
+ transition:transform 1.2s cubic-bezier(.6,0,.2,1),opacity 1s .2s,filter 1.2s}
+.num i{font-style:italic;display:inline-block;margin:0 .02em;background:linear-gradient(180deg,#ffe3ee,var(--blush));-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-4deg)}
+.open-ar{font:800 30px/1.3 Cairo,sans-serif;color:var(--text);transition:opacity .6s}
+#seal{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 28%,#fff 0%,var(--blush) 34%,var(--orchid) 100%);box-shadow:0 0 0 1px #ffffff55 inset,0 10px 30px #7b4bd088,0 0 60px #c9a0f544;
+ animation:beat 1.6s ease-in-out infinite;transition:transform 1.2s cubic-bezier(.6,0,.2,1),opacity .9s .1s}
+#seal::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid #c9a0f5aa;animation:ring 1.6s ease-out infinite}
+#seal svg{width:38px;height:38px;display:block}
+#hint{font:italic 300 19px Fraunces;color:var(--mute);animation:blink 2.2s ease-in-out infinite;direction:ltr;transition:opacity .4s}
+#cover.open .num{transform:scale(1.45);opacity:0;filter:blur(10px)}
+#cover.open #seal{transform:scale(7);opacity:0;animation:none}
+#cover.open .open-ar,#cover.open .eyebrow{opacity:0}
+@keyframes beat{50%{transform:scale(1.08)}}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.55);opacity:0}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes blink{50%{opacity:.3}}
+
+/* ---------- القصة ---------- */
+#story{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;visibility:hidden;scrollbar-width:none;background:var(--ground);scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#story::-webkit-scrollbar{display:none}
+#story.show{visibility:visible}
+.pg{min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:grid;place-items:center;position:relative;overflow:hidden;
+ padding:calc(58px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(44px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px))}
+.pg::before{content:"";position:absolute;width:90vmax;height:90vmax;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#7b4bd040,transparent 62%)}
+.pg:nth-child(1)::before{top:-55vmax;right:-45vmax}
+.pg:nth-child(2)::before{bottom:-55vmax;left:-45vmax;background:radial-gradient(circle,#f7b9d22a,transparent 62%)}
+.pg:nth-child(3)::before{top:-45vmax;left:-50vmax}
+.pg:nth-child(4)::before{bottom:-50vmax;right:-45vmax;background:radial-gradient(circle,#c9a0f535,transparent 62%)}
+#count{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:10;background:#ffffff14;border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--text);border-radius:999px;padding:3px 13px;font:italic 300 15px Fraunces;direction:ltr}
+#snd{position:fixed;top:max(14px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:10;width:34px;height:34px;border-radius:50%;background:#ffffff14;border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--text);font-size:15px}
+
+/* ---------- 2: الرسالة ---------- */
+.lt{position:relative;width:min(100%,400px)}
+.lt h2{font:900 clamp(33px,9.6vw,42px)/1.3 Cairo,sans-serif;color:var(--text)}
+.lt h2 em{display:block;font-style:normal;background:linear-gradient(90deg,var(--orchid),var(--blush));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lt h3{font-size:17px;color:var(--mute);margin:6px 0 16px}
+.pair{padding:11px 0;border-top:1px solid var(--line)}
+.pair p.ar{font:400 19px/1.75 Amiri,serif}
+.pair p.en{font-size:14.5px;line-height:1.4;color:var(--mute);margin-top:3px;text-align:left}
+.sign{margin-top:6px;text-align:center;color:var(--blush);font-size:22px;animation:lub 1.3s ease-in-out infinite}
+.pair,.lt h2,.lt h3,.sign{transition:opacity .8s,transform .8s}
+.pair{transition-delay:calc(.7s + var(--i)*.45s)}
+.pg:not(.in) .pair,.pg:not(.in) .lt h2,.pg:not(.in) .lt h3,.pg:not(.in) .sign{opacity:0;transform:translateY(16px)}
+
+/* ---------- 3: الصور ---------- */
+.fv{display:grid;justify-items:center;gap:14px;width:min(100%,360px)}
+.fav{text-align:center;line-height:1.2}
+.fav b{display:block;font:italic 300 36px Fraunces;color:var(--text)}
+.fav small{display:block;font:400 18px "Aref Ruqaa";color:var(--blush);margin-top:2px}
+.stack{--w:min(64vw,246px);position:relative;width:min(88vw,330px);height:calc(var(--w)*1.18 + 34px);touch-action:manipulation;cursor:pointer}
+.pol{position:absolute;top:0;left:50%;margin-left:calc(var(--w)/-2);width:var(--w);background:var(--paper);padding:9px 9px 34px;border-radius:3px;box-shadow:0 14px 28px #0009,0 1px 2px #0008;
+ transform:translate(calc(var(--o)*9px),calc(var(--o)*-7px)) rotate(calc(var(--o)*2.6deg - 3deg));transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .6s;will-change:transform}
+.pic{position:relative;width:100%;aspect-ratio:1;overflow:hidden;display:grid;place-items:center;font-size:34px;color:#ffffff88;background:linear-gradient(135deg,#7b4bd0,#2a1450 70%)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,#c9a0f533,#2a164733);mix-blend-mode:soft-light}
+.cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:italic 300 14px Fraunces;color:#7a5aa8;direction:ltr}
+.zoom{position:absolute;left:0;bottom:0;z-index:20;width:34px;height:34px;border-radius:50%;background:#ffffff14;border:1px solid var(--line);color:var(--text);font-size:15px}
+.hand{font:400 20px/1.75 "Aref Ruqaa",Amiri,serif;color:var(--blush);text-align:center;max-width:330px}
+.hand span{opacity:0;transition:opacity .7s calc(1.3s + var(--d)*.5s)}
+.pg.in .hand span{opacity:1}
+.hand .last{display:block;margin-top:4px;font-size:27px;color:var(--orchid)}
+.pg:not(.in) .pol{opacity:0;transform:translateY(60px) rotate(8deg)}
+.pg:not(.in) .fav{opacity:0}.fav{transition:opacity .8s}
+.pg.in .stack:not(.settled) .pol{transition-delay:calc(.25s + var(--i)*.13s)}
+
+/* ---------- 4: الأغنية ---------- */
+.sg{display:grid;justify-items:center;text-align:center;width:min(100%,360px)}
+.tag{font-size:13px;letter-spacing:.34em;color:var(--orchid);margin-bottom:18px;font-style:normal;font-weight:400}
+.disc{position:relative;width:min(74vw,290px);aspect-ratio:1;max-width:100%}
+.disc::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,#9a6be055,transparent 65%)}
+.rec{position:absolute;inset:0;border-radius:50%;box-shadow:0 20px 44px #000b,0 0 0 1px #ffffff14;
+ background:repeating-radial-gradient(circle at center,#0f0818 0 2px,#1d1132 2px 3px);animation:spin 9s linear infinite;animation-play-state:paused}
+.rec::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 18%,#ffffff1c 24%,transparent 30% 68%,#ffffff14 74%,transparent 80%)}
+.sg.play .rec{animation-play-state:running}
+.lab{position:absolute;inset:32%;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:30px;color:var(--ink);background:linear-gradient(135deg,var(--orchid),var(--blush));z-index:1}
+.lab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lab::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ground);box-shadow:0 0 0 2px #ffffff40}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sg h4{font:italic 400 30px Fraunces;direction:ltr;margin-top:22px}
+.sg .art{font-size:15px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-style:normal;margin-top:2px}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:20px;direction:ltr;width:100%}
+#pp{width:52px;height:52px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--orchid),var(--blush));color:var(--ink);font-size:17px;box-shadow:0 8px 22px #7b4bd066}
+#bar{flex:1;min-width:0;accent-color:var(--orchid)}
+#tm{font:italic 300 16px Fraunces;width:38px}
+.sg{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}.pg:not(.in) .sg{opacity:0;transform:translateY(46px) scale(.95)}
+
+/* ---------- 5: الخريطة ---------- */
+.mp{display:grid;gap:18px;width:min(100%,360px);justify-items:center}
+.q{text-align:center}
+.q b{display:block;font:800 clamp(21px,6vw,25px)/1.55 Cairo,sans-serif}
+.q span{display:block;font-size:17px;color:var(--mute);margin-top:6px;line-height:1.3}
+.map{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#241540,#170e29)}
+.map .base{stroke:#c9a0f5;stroke-opacity:.35;stroke-dasharray:2 8;stroke-linecap:round}
+.map .asp{stroke:url(#rt);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len,1000);stroke-dashoffset:var(--len,1000);transition:stroke-dashoffset 3.4s cubic-bezier(.4,0,.2,1)}
+.mp.go .asp{stroke-dashoffset:0}
+.map .pin{fill:var(--ground);stroke:var(--orchid);stroke-width:2;opacity:0;transition:opacity .6s calc(var(--k)*.7s)}
+.mp.go .pin{opacity:1}
+.map .tw{fill:var(--text);animation:tw 3s ease-in-out infinite;animation-delay:calc(var(--k)*-.4s)}
+@keyframes tw{50%{opacity:.15}}
+.map .hg{opacity:0;transition:opacity 1s 3.2s}.mp.go .hg{opacity:1}
+.map .hp{transform-box:fill-box;transform-origin:center;animation:lub 1.3s ease-in-out infinite}
+@keyframes lub{0%{transform:scale(1)}14%{transform:scale(1.17)}28%{transform:scale(1.02)}42%{transform:scale(1.1)}60%,100%{transform:scale(1)}}
+.end{font-size:19px;color:var(--orchid);letter-spacing:.22em;opacity:0;transition:opacity 1.2s 3.6s}.mp.go .end{opacity:1}
+.q{opacity:0;transition:opacity 1s .2s}.mp.go .q{opacity:1}
+
+/* ---------- مؤثرات ---------- */
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 2s}#fx.on{opacity:1}
+#fx i{position:absolute;bottom:-30px;font-style:normal;color:var(--orchid);opacity:0;animation:rise linear infinite}
+#fx i:nth-child(3n){color:var(--blush)}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.4}100%{transform:translate(var(--x),-110vh) scale(1.1);opacity:0}}
+#lb{position:fixed;inset:0;z-index:60;cursor:pointer;background:#0a0314ee;display:none;place-items:center}
+#lb.on{display:grid}#lb img{max-width:92vw;max-height:88vh;max-height:88dvh}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+
+<div id="app" dir="rtl" lang="ar">
+
+<section id="cover">
+  <div class="stage">
+    <div class="eyebrow">One of one · نسخة واحدة</div>
+    <div class="num">1<i>/</i>1</div>
+  </div>
+  <div class="open-ar">افتحيها</div>
+  <button id="seal" aria-label="افتحي يا بتولي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.700-8 11-8 11z" fill="#3a1a6a"/></svg></button>
+  <div id="hint">اضغطي على القلب · Tap the heart</div>
+</section>
+
+<div id="fx"></div>
+<div id="count">1 of 5</div>
+<button id="snd" aria-label="الصوت">♪</button>
+<main id="story"></main>
+<div id="lb"><img alt=""></div>
+<audio id="au" loop preload="auto"></audio>
+
+</div>
+
+<script>
+/* ================= كل اللي تعدله هنا ================= */
+const C={
+ name:"بتولي",
+ title:{ar:"كل سنة وانتي طيبة",en:"HAPPY Massage 1/1 💜"},
+ letter:[
+  {ar:"حبيت أقولك في اليوم ده إنك مهمة عندي اوي. وجودك في حياتي بيخلي كل يوم اجمل وأحلى وأهدى.",
+   en:"I just wanted to take this day to remind you how special you are to me."},
+  {ar:"ممتن لكل لحظة، لكل ضحكة، ولكل حاجة صغيرة بنعملها سوا. وبتمنى نفضل سوا ونعمل ذكريات أكتر وأجمل.",
+   en:"I'm grateful for every moment, every laugh, and every little memory we create together."},
+  {ar:"إنتي أغلى من أي كلام وممكن أقوله ليكي يا بت. بحبك من قلبي.",
+   en:"You mean more to me than words could ever explain. I love you endlessly."}
+ ],
+ favorite:"المفضلة عندي",
+ note:["الحاجة الوحيدة","اللي بتخليني","أبتسم من غير سبب","هي إنتي.","كل مرة أشوفك","بحس إن الدنيا","هادية وحلوة.","بحبك ♥"],
+ photos:["1","2","3","4"],
+ song:{file:"song",title:"Men Gheir Kalam",artist:"TUL8TE",cover:"cover"},
+ road:{ar:"معاكي خريطة يا بت انتي؟ علشان بتوه كل لما ابص في عيونك كل مرة.",en:"Do you have a map? Because I keep getting lost in your eyes."}
+};
+/* ===================================================== */
+const $=s=>document.querySelector(s),story=$("#story"),au=$("#au");
+const HP="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.700-8 11-8 11z";
+
+const L=C.letter.map((l,i)=>`<div class="pair" style="--i:${i}"><p class="ar">${l.ar}</p><p class="en">${l.en}</p></div>`).join("");
+const n=C.photos.length;
+const pols=C.photos.map((p,i)=>`<div class="pol" data-i="${i}" style="--i:${i};--o:${i};z-index:${10-i}"><div class="pic">♥<img data-b="${p}" alt=""></div><div class="cap">${i+1} / ${n}</div></div>`).join("");
+const hand=C.note.map((t,i)=>`<span class="${i===C.note.length-1?"last":""}" style="--d:${i}">${t} </span>`).join("");
+const star=[[48,26],[96,118],[22,150],[150,22],[205,96],[280,30],[270,190],[60,230],[160,270],[285,265],[130,150],[235,150]].map((s,i)=>`<circle class="tw" style="--k:${i}" cx="${s[0]}" cy="${s[1]}" r="${i%3?1.1:1.8}"/>`).join("");
+const R="M30 40C100 10 130 80 170 60S270 50 255 120S120 140 110 190S120 270 220 250";
+
+story.innerHTML=`
+<section class="pg"><div class="lt">
+ <h2>${C.title.ar}<em>يا ${C.name}</em></h2><h3 class="en">${C.title.en}</h3>${L}<div class="sign">♥</div></div></section>
+<section class="pg"><div class="fv">
+ <div class="fav"><b class="lat">Favorite person</b><small>${C.favorite}</small></div>
+ <div class="stack" id="stack" tabindex="0" role="button" aria-label="الصورة اللي بعدها">${pols}<button class="zoom" id="zoom" aria-label="تكبير">⤢</button></div>
+ <p class="hand">${hand}</p></div></section>
+<section class="pg"><div class="sg" id="song"><small class="lat tag">NOW PLAYING</small>
+ <div class="disc"><div class="rec"></div><div class="lab">♥<img data-b="${C.song.cover}" alt=""></div></div>
+ <h4>${C.song.title}</h4><p class="art lat">${C.song.artist}</p>
+ <div class="ctl"><button id="pp" aria-label="تشغيل">▶</button><input id="bar" type="range" min="0" max="100" value="0" aria-label="مكان الأغنية"><span id="tm">0:00</span></div></div></section>
+<section class="pg"><div class="mp" id="road">
+ <div class="q"><b>${C.road.ar}</b><span class="en">${C.road.en}</span></div>
+ <svg class="map" viewBox="0 0 300 300" aria-hidden="true">
+  <defs><pattern id="gr" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+  <linearGradient id="rt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a0f5"/><stop offset="1" stop-color="#f7b9d2"/></linearGradient>
+  <linearGradient id="hf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd3e4"/><stop offset="1" stop-color="#b57be8"/></linearGradient></defs>
+  <rect width="300" height="300" fill="url(#gr)"/>${star}
+  <path class="base" d="${R}" fill="none"/><path class="asp" d="${R}" fill="none"/>
+  <circle class="pin" style="--k:0" cx="30" cy="40" r="5"/><circle class="pin" style="--k:1" cx="170" cy="60" r="5"/><circle class="pin" style="--k:2" cx="255" cy="120" r="5"/><circle class="pin" style="--k:3" cx="110" cy="190" r="5"/>
+  <g class="hg" transform="translate(200 226) scale(1.9)"><path class="hp" d="${HP}" fill="url(#hf)"/></g></svg>
+ <div class="end lat">1 / 1 ♥</div></div></section>`;
+
+/* طول المسار الحقيقي */
+try{const ap=story.querySelector(".asp");ap.style.setProperty("--len",Math.ceil(ap.getTotalLength())+2)}catch(e){}
+
+/* الصور والأغنية: نجرب الامتدادات */
+const EX=["jpg","jpeg","png","webp","JPG","PNG"];
+document.querySelectorAll("img[data-b]").forEach(im=>{let i=0;const b=im.dataset.b;im.onerror=()=>{++i<EX.length?im.src=b+"."+EX[i]:im.remove()};im.src=b+"."+EX[0]});
+const AX=["mp3","m4a","ogg","wav"];let ai=0;au.onerror=()=>{if(++ai<AX.length)au.src=C.song.file+"."+AX[ai]};au.src=C.song.file+".mp3";
+
+/* فتح الغلاف */
+let opened=false;
+$("#seal").onclick=()=>{if(opened)return;opened=true;$("#cover").classList.add("open");$("#hint").style.opacity=0;
+ au.muted=false;{const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{})}
+ setTimeout(()=>{$("#cover").classList.add("gone");story.classList.add("show");$("#fx").classList.add("on");if(au.paused){const p2=au.play();if(p2&&p2.catch)p2.catch(()=>{})}},1700)};
+
+/* عداد الصفحات + أنيميشن الخريطة */
+const pgs=[...story.children],stack=$("#stack");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
+ $("#count").textContent=(pgs.indexOf(e.target)+2)+" of 5";
+ if(e.target.contains($("#road")))$("#road").classList.add("go");
+ if(e.target.contains(stack))setTimeout(()=>stack.classList.add("settled"),2200)}}),{root:story,threshold:.6});
+pgs.forEach(p=>io.observe(p));
+
+/* كومة الصور: ضغطة = الصورة اللي بعدها */
+const cards=[...document.querySelectorAll(".pol")];let cur=0;
+const order=()=>cards.forEach((c,i)=>{const o=(i-cur+n)%n;c.style.setProperty("--o",o);c.style.zIndex=10-o});
+const next=()=>{cur=(cur+1)%n;order()};
+stack.onclick=e=>{if(e.target.closest("#zoom"))return;next()};
+stack.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();next()}};
+$("#zoom").onclick=()=>{const im=cards[cur].querySelector("img");if(im){$("#lb img").src=im.src;$("#lb").classList.add("on")}};
+$("#lb").onclick=()=>$("#lb").classList.remove("on");
+
+/* مشغل الأغنية */
+const pp=$("#pp"),bar=$("#bar"),tm=$("#tm"),snd=$("#snd");
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const sync=()=>{$("#song").classList.toggle("play",!au.paused);pp.textContent=au.paused?"▶":"❚❚";snd.style.opacity=au.paused?.55:1};
+pp.onclick=snd.onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
+au.onplay=au.onpause=sync;
+au.ontimeupdate=()=>{if(au.duration){bar.value=au.currentTime/au.duration*100;tm.textContent=fmt(au.currentTime)}};
+bar.oninput=()=>{if(au.duration)au.currentTime=bar.value/100*au.duration};
+sync();
+
+/* جزيئات طايرة */
+$("#fx").innerHTML=Array.from({length:16},(_,k)=>{const r=Math.random;return `<i style="left:${(r()*100).toFixed(0)}%;font-size:${(9+r()*13).toFixed(0)}px;animation-duration:${(10+r()*9).toFixed(1)}s;animation-delay:-${(r()*14).toFixed(1)}s;--x:${((r()-.5)*80).toFixed(0)}px">${k%2?"♥":"✦"}</i>`}).join("");
+</script>
+</body></html>
