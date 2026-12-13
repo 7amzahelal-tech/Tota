@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
-<title>Happy 1/1 💜</title>
-<meta name="claude:search" content="Interactive Arabic and English love letter built around the idea of 'one of one'. A giant 1/1 cover opens into a typographic letter, a shuffleable stack of polaroids with a handwritten note, a spinning vinyl music player and a star map route ending in a heart. Dark mauve, orchid and blush palette, mobile first.">
+<title>أمي 💜</title>
+<meta name="claude:search" content="Interactive Arabic and English letter to a mother. A giant Arabic word for my mother on the cover opens into a typographic letter, a shuffleable stack of polaroids with a handwritten note, a spinning vinyl music player and a star map route ending in a heart. Dark mauve, orchid and blush palette, mobile first.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="في حاجة مستنياكي جوه ♥">
 <meta name="theme-color" content="#150d22">
@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;800;900&family=Fraunces:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
 <style>
-/* Concept: "one of one", a numbered edition. Giant 1/1 numerals, editorial letter, polaroid stack, vinyl, star map.
+/* Concept: "one of one", a numbered edition. Giant Arabic word for mom, editorial letter, polaroid stack, vinyl, star map.
    Mauve-black ground, orchid accent, blush only for the heart. Single dark look by choice. */
 :root{--ground:#150d22;--surface:#22143a;--line:#ffffff1f;--text:#f4ecfa;--mute:#b9a6cf;--orchid:#c9a0f5;--blush:#f7b9d2;--paper:#f5eefc;--ink:#2a1647;color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -24,7 +24,7 @@ button:focus-visible,#bar:focus-visible,.stack:focus-visible{outline:2px solid v
 #cover.gone{opacity:0;pointer-events:none}
 .stage{display:grid;justify-items:center;gap:6px;animation:float 5s ease-in-out infinite}
 .eyebrow{font:400 12px Fraunces;letter-spacing:.38em;color:var(--mute);direction:ltr;text-transform:uppercase}
-.num{direction:ltr;font:italic 300 clamp(112px,38vw,190px)/.95 Fraunces,serif;letter-spacing:-.02em;padding:0 .08em;
+.num{direction:rtl;font:900 clamp(96px,34vw,170px)/1.25 Cairo,sans-serif;letter-spacing:0;padding:0 .08em;
  background:linear-gradient(180deg,#f8eaff 0%,var(--orchid) 52%,#8b5cc9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 36px #9a6be066);
  transition:transform 1.2s cubic-bezier(.6,0,.2,1),opacity 1s .2s,filter 1.2s}
 .num i{font-style:italic;display:inline-block;margin:0 .02em;background:linear-gradient(180deg,#ffe3ee,var(--blush));-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-4deg)}
@@ -128,7 +128,7 @@ button:focus-visible,#bar:focus-visible,.stack:focus-visible{outline:2px solid v
 .map .hg{opacity:0;transition:opacity 1s 3.2s}.mp.go .hg{opacity:1}
 .map .hp{transform-box:fill-box;transform-origin:center;animation:lub 1.3s ease-in-out infinite}
 @keyframes lub{0%{transform:scale(1)}14%{transform:scale(1.17)}28%{transform:scale(1.02)}42%{transform:scale(1.1)}60%,100%{transform:scale(1)}}
-.end{font-size:19px;color:var(--orchid);letter-spacing:.22em;opacity:0;transition:opacity 1.2s 3.6s}.mp.go .end{opacity:1}
+.end{font:800 24px Cairo,sans-serif;color:var(--orchid);opacity:0;transition:opacity 1.2s 3.6s}.mp.go .end{opacity:1}
 .q{opacity:0;transition:opacity 1s .2s}.mp.go .q{opacity:1}
 
 /* ---------- مؤثرات ---------- */
@@ -146,10 +146,10 @@ button:focus-visible,#bar:focus-visible,.stack:focus-visible{outline:2px solid v
 <section id="cover">
   <div class="stage">
     <div class="eyebrow">One of one · نسخة واحدة</div>
-    <div class="num">1<i>/</i>1</div>
+    <div class="num">أمي</div>
   </div>
   <div class="open-ar">افتحيها</div>
-  <button id="seal" aria-label="افتحي يا بتولي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.700-8 11-8 11z" fill="#3a1a6a"/></svg></button>
+  <button id="seal" aria-label="افتحي يا ماما"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.700-8 11-8 11z" fill="#3a1a6a"/></svg></button>
   <div id="hint">اضغطي على القلب · Tap the heart</div>
 </section>
 
@@ -165,21 +165,22 @@ button:focus-visible,#bar:focus-visible,.stack:focus-visible{outline:2px solid v
 <script>
 /* ================= كل اللي تعدله هنا ================= */
 const C={
- name:"بتولي",
- title:{ar:"كل سنة وانتي طيبة",en:"HAPPY Massage 1/1 💜"},
+ name:"ماما",
+ title:{ar:"كل سنة وانتي طيبة",en:"FOR MY MOM 💜"},
  letter:[
-  {ar:"حبيت أقولك في اليوم ده إنك مهمة عندي اوي. وجودك في حياتي بيخلي كل يوم اجمل وأحلى وأهدى.",
-   en:"I just wanted to take this day to remind you how special you are to me."},
-  {ar:"ممتن لكل لحظة، لكل ضحكة، ولكل حاجة صغيرة بنعملها سوا. وبتمنى نفضل سوا ونعمل ذكريات أكتر وأجمل.",
-   en:"I'm grateful for every moment, every laugh, and every little memory we create together."},
-  {ar:"إنتي أغلى من أي كلام وممكن أقوله ليكي يا بت. بحبك من قلبي.",
-   en:"You mean more to me than words could ever explain. I love you endlessly."}
+  {ar:"يا ماما، حبيت أقولك في اليوم ده إنك أحلى حاجة حصلت في حياتي. وكل خطوة مشيتها كان وراها دعاؤك.",
+   en:"Mom, I wanted to tell you today that you are the best thing that ever happened to me. Every step I took had your prayers behind it."},
+  {ar:"ممتن لكل ليلة سهرتيها عشاني، ولكل مرة قلتي فيها «أنا كويسة» وانتي تعبانة.",
+   en:"Thank you for every night you stayed up for me, and every time you said you were fine when you were tired."},
+  {ar:"مهما كبرت هفضل ابنك الصغير في عينك. ربنا يخليكي ليا. بحبك أوي يا ماما.",
+   en:"However old I get, I will always be your little boy. May God keep you for me. I love you so much, Mom."}
  ],
- favorite:"المفضلة عندي",
- note:["الحاجة الوحيدة","اللي بتخليني","أبتسم من غير سبب","هي إنتي.","كل مرة أشوفك","بحس إن الدنيا","هادية وحلوة.","بحبك ♥"],
+ favorite:"أمان قلبي",
+ favoriteEn:"My safe place",
+ note:["كل حاجة حلوة","فيا","من دعاكي","ومن حنيتك.","وجودك جنبي","بيخليني","أقوى وأهدى.","بحبك يا ماما ♥"],
  photos:["1","2","3","4"],
  song:{file:"song",title:"Men Gheir Kalam",artist:"TUL8TE",cover:"cover"},
- road:{ar:"معاكي خريطة يا بت انتي؟ علشان بتوه كل لما ابص في عيونك كل مرة.",en:"Do you have a map? Because I keep getting lost in your eyes."}
+ road:{ar:"يا ماما، أي طريق مشيته في حياتي كان آخره بيرجعني لحضنك.",en:"Mom, every road I have taken in life led me back to your arms."}
 };
 /* ===================================================== */
 const $=s=>document.querySelector(s),story=$("#story"),au=$("#au");
@@ -196,7 +197,7 @@ story.innerHTML=`
 <section class="pg"><div class="lt">
  <h2>${C.title.ar}<em>يا ${C.name}</em></h2><h3 class="en">${C.title.en}</h3>${L}<div class="sign">♥</div></div></section>
 <section class="pg"><div class="fv">
- <div class="fav"><b class="lat">Favorite person</b><small>${C.favorite}</small></div>
+ <div class="fav"><b class="lat">${C.favoriteEn}</b><small>${C.favorite}</small></div>
  <div class="stack" id="stack" tabindex="0" role="button" aria-label="الصورة اللي بعدها">${pols}<button class="zoom" id="zoom" aria-label="تكبير">⤢</button></div>
  <p class="hand">${hand}</p></div></section>
 <section class="pg"><div class="sg" id="song"><small class="lat tag">NOW PLAYING</small>
@@ -213,7 +214,7 @@ story.innerHTML=`
   <path class="base" d="${R}" fill="none"/><path class="asp" d="${R}" fill="none"/>
   <circle class="pin" style="--k:0" cx="30" cy="40" r="5"/><circle class="pin" style="--k:1" cx="170" cy="60" r="5"/><circle class="pin" style="--k:2" cx="255" cy="120" r="5"/><circle class="pin" style="--k:3" cx="110" cy="190" r="5"/>
   <g class="hg" transform="translate(200 226) scale(1.9)"><path class="hp" d="${HP}" fill="url(#hf)"/></g></svg>
- <div class="end lat">1 / 1 ♥</div></div></section>`;
+ <div class="end">أمي ♥</div></div></section>`;
 
 /* طول المسار الحقيقي */
 try{const ap=story.querySelector(".asp");ap.style.setProperty("--len",Math.ceil(ap.getTotalLength())+2)}catch(e){}
